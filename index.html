@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a09">
+<title>RAHAT AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050a09;color:#00ff9c;
+ font-family:monospace;overflow-x:hidden;
+}
+canvas{
+ position:fixed;inset:0;width:100%;height:100%;
+ opacity:.19;z-index:-1;
+}
+header{
+ text-align:center;padding:22px 10px;
+ border-bottom:1px solid #00ff6655;
+ background:#07110ddd;
+}
+.logo{
+ width:75px;height:75px;margin:auto;
+ border:2px solid #00ff9c;border-radius:50%;
+ display:grid;place-items:center;font-size:35px;
+ box-shadow:0 0 25px #00ff9c;
+ animation:pulse 2s infinite;
+}
+h1{font-size:25px;text-shadow:0 0 12px #00ff9c}
+.sub{color:#9a9a9a;font-size:11px}
+.status{color:#00ff9c;font-size:12px}
+main{max-width:600px;margin:auto;padding:16px}
+.panel{
+ border:1px solid #00ff6655;
+ background:#07110de8;border-radius:12px;
+ padding:16px;margin-bottom:15px;
+ box-shadow:0 0 12px #00ff6615;
+}
+.title{color:#a855f7;font-size:13px}
+.core{
+ width:145px;height:145px;margin:18px auto;
+ border:2px solid #00ff9c;border-radius:50%;
+ display:grid;place-items:center;
+ box-shadow:0 0 25px #00ff9c,inset 0 0 25px #00ff9c;
+ font-size:55px;
+ animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{
+ 50%{box-shadow:0 0 40px #00ff9c}
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ background:#091c15;color:#00ff9c;
+ border:1px solid #00ff9c;padding:13px;
+ border-radius:8px;font-family:monospace;
+ cursor:pointer;
+}
+button:active{background:#00ff9c;color:black}
+#chat{
+ height:260px;overflow:auto;
+ background:#020806;padding:12px;
+ border:1px solid #176e49;border-radius:8px;
+ font-size:13px;
+}
+.msg{margin:10px 0;white-space:pre-wrap;line-height:1.5}
+.user{color:#c084fc}
+.ai{color:#00ff9c}
+.controls{display:flex;gap:7px;margin-top:10px}
+input{
+ min-width:0;flex:1;padding:12px;
+ background:#030a07;border:1px solid #00ff9c;
+ color:white;border-radius:7px;
+}
+footer{text-align:center;padding:20px;color:#888;font-size:11px}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<header>
+ <div class="logo">🤖</div>
+ <h1>RAHAT AI</h1>
+ <div class="sub">NEXT GENERATION PERSONAL ASSISTANT</div>
+ <p class="status">● SYSTEM ONLINE</p>
+</header>
+
+<main>
+ <div class="panel" style="text-align:center">
+  <div class="title">[ AI NEURAL CORE ]</div>
+  <div class="core">👁️</div>
+  <div>RAHAT AI CORE</div>
+  <p class="status">● READY TO ASSIST</p>
+ </div>
+
+ <div class="panel">
+  <div class="title">[ CONTROL CENTER ]</div>
+  <div class="actions">
+   <button onclick="listen()">🎤 VOICE</button>
+   <button onclick="speak('আমি তোমার Rahat AI।')">🔊 SPEAK</button>
+   <button onclick="addAI('AI Brain এখনো সংযুক্ত করা হয়নি।')">🧠 AI CORE</button>
+   <button onclick="showTime()">⌚ SYSTEM TIME</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="title">[ SECURE TERMINAL ]</div>
+  <div id="chat">
+   <div class="msg ai">RAHAT AI INITIALIZED...<br>Welcome Rahat! ❤️<br>System waiting for command...</div>
+  </div>
+  <div class="controls">
+   <input id="message" placeholder="Enter command...">
+   <button onclick="send()">SEND</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="title">[ SYSTEM INFORMATION ]</div>
+  <p>ENGINE: RAHAT AI</p>
+  <p>INTERFACE: CYBERPUNK</p>
+  <p>VOICE: BROWSER SPEECH</p>
+  <p>AI CONNECTION: NOT CONNECTED</p>
+ </div>
+</main>
+
+<footer>RAHAT AI © 2026 | ALWAYS WITH YOU ❤️</footer>
+
+<script>
+// Matrix animation
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+let drops=[];
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ drops=Array(Math.floor(canvas.width/16)).fill(1);
+}
+resize();
+window.addEventListener("resize",resize);
+setInterval(()=>{
+ ctx.fillStyle="rgba(5,10,9,.09)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#00ff66";
+ ctx.font="15px monospace";
+ drops.forEach((y,i)=>{
+  ctx.fillText("01アイ",i*16,y*16);
+  if(y*16>canvas.height&&Math.random()>.97)drops[i]=0;
+  drops[i]++;
+ });
+},50);
+
+// Chat
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+
+function addAI(t){
+ let d=document.createElement("div");
+ d.className="msg ai";
+ d.textContent="[ RAHAT AI ] "+t;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+}
+function send(){
+ let t=input.value.trim();
+ if(!t)return;
+ let d=document.createElement("div");
+ d.className="msg user";
+ d.textContent="[ YOU ] "+t;
+ chat.appendChild(d);
+ input.value="";
+ addAI("তোমার মেসেজ পেয়েছি। আসল AI Brain সংযুক্ত হলে বুদ্ধিমান উত্তর দিতে পারব।");
+}
+function showTime(){
+ addAI("LOCAL TIME: "+new Date().toLocaleString("bn-BD"));
+}
+function speak(t){
+ if(!("speechSynthesis" in window)){
+  addAI("Speech support নেই।");return;
+ }
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang="bn-BD";
+ speechSynthesis.speak(u);
+}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){addAI("Voice input এই ব্রাউজারে সমর্থিত নয়।");return}
+ let r=new SR();
+ r.lang="bn-BD";
+ r.onresult=e=>{
+  input.value=e.results[0][0].transcript;
+  send();
+ };
+ r.onerror=()=>addAI("Voice input পাওয়া যায়নি।");
+ r.start();
+}
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")send();
+});
+</script>
+</body>
+</html>
