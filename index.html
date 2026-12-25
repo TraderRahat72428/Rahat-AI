@@ -8,27 +8,22 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#000;
  color:#00ff66;
  font-family:monospace;
- overflow-x:hidden
+ overflow-x:hidden;
 }
-canvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- opacity:.19;
- z-index:-1
-}
+
 header{
  text-align:center;
  padding:22px 10px;
  border-bottom:1px solid #00ff6655;
- background:#000
+ background:#000;
 }
+
 .logo{
  width:75px;height:75px;margin:auto;
  border:2px solid #00ff66;
@@ -36,30 +31,44 @@ header{
  display:grid;place-items:center;
  font-size:35px;
  box-shadow:0 0 25px #00ff66;
- animation:pulse 2s infinite
+ animation:pulse 2s infinite;
 }
+
 h1{
  font-size:25px;
  color:#00ff66;
- text-shadow:0 0 12px #00ff66
+ text-shadow:0 0 12px #00ff66;
 }
+
 .sub{color:#00ff66;font-size:11px}
 .status{color:#00ff66;font-size:12px}
-main{max-width:600px;margin:auto;padding:16px}
+
+main{
+ max-width:600px;
+ margin:auto;
+ padding:16px;
+}
+
 .panel{
  border:1px solid #00ff6655;
  background:#000;
  border-radius:12px;
  padding:16px;
  margin-bottom:15px;
- box-shadow:0 0 12px #00ff6615
+ box-shadow:0 0 12px #00ff6615;
 }
-.title{color:#00ff66;font-size:13px}
+
+.title{
+ color:#00ff66;
+ font-size:13px;
+}
+
 .actions{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:10px
+ gap:10px;
 }
+
 button{
  background:#000;
  color:#00ff66;
@@ -67,13 +76,16 @@ button{
  padding:13px;
  border-radius:8px;
  font-family:monospace;
- cursor:pointer
+ cursor:pointer;
 }
+
 button:active{
  background:#00ff66;
- color:#000
+ color:#000;
 }
+
 button:disabled{opacity:.5}
+
 #chat{
  height:260px;
  overflow:auto;
@@ -81,20 +93,23 @@ button:disabled{opacity:.5}
  padding:12px;
  border:1px solid #00ff66;
  border-radius:8px;
- font-size:13px
+ font-size:13px;
 }
+
 .msg{
  margin:10px 0;
  white-space:pre-wrap;
- line-height:1.5
+ line-height:1.5;
 }
-.user{color:#00ff66}
-.ai{color:#00ff66}
+
+.user,.ai{color:#00ff66}
+
 .controls{
  display:flex;
  gap:7px;
- margin-top:10px
+ margin-top:10px;
 }
+
 input{
  min-width:0;
  flex:1;
@@ -102,37 +117,43 @@ input{
  background:#000;
  border:1px solid #00ff66;
  color:#00ff66;
- border-radius:7px
+ border-radius:7px;
 }
+
 input::placeholder{color:#00aa44}
+
 #account{
  overflow-wrap:anywhere;
  color:#00ff66;
- font-size:12px
+ font-size:12px;
 }
+
 footer{
  text-align:center;
  padding:20px;
  color:#00ff66;
- font-size:11px
+ font-size:11px;
 }
 
 /* GREEN NEON GLOBE */
+
 .core-layout{
  display:flex;
  align-items:center;
  justify-content:center;
  gap:25px;
  flex-wrap:wrap;
- padding:15px 0
+ padding:15px 0;
 }
+
 .globe-wrap{
  width:175px;
  height:175px;
  position:relative;
  display:grid;
- place-items:center
+ place-items:center;
 }
+
 .globe{
  width:135px;
  height:135px;
@@ -150,8 +171,9 @@ footer{
  0 0 35px #00ff66,
  inset -18px -10px 28px #000,
  inset 8px 5px 20px #77ff99;
- animation:globePulse 3s infinite alternate
+ animation:globePulse 3s infinite alternate;
 }
+
 .globe:before{
  content:"";
  position:absolute;
@@ -163,8 +185,9 @@ footer{
   #99ff9955 13px,
   #99ff9955 14px
  );
- animation:scan 4s linear infinite
+ animation:scan 4s linear infinite;
 }
+
 .globe:after{
  content:"";
  position:absolute;
@@ -177,8 +200,9 @@ footer{
   #99ff9966 18px,
   #99ff9966 19px
  );
- animation:meridian 5s linear infinite
+ animation:meridian 5s linear infinite;
 }
+
 .globe-ring{
  position:absolute;
  width:165px;
@@ -187,14 +211,16 @@ footer{
  border-radius:50%;
  transform:rotateX(65deg);
  box-shadow:0 0 12px #00ff66;
- animation:ring 7s linear infinite
+ animation:ring 7s linear infinite;
 }
+
 .globe-ring.two{
  width:185px;
  height:185px;
  transform:rotateY(65deg) rotateX(65deg);
- animation-direction:reverse
+ animation-direction:reverse;
 }
+
 .globe-dot{
  position:absolute;
  width:7px;
@@ -203,21 +229,26 @@ footer{
  border-radius:50%;
  box-shadow:0 0 12px #00ff66;
  top:15px;
- right:20px
+ right:20px;
 }
+
 @keyframes scan{
  to{transform:translateY(30px)}
 }
+
 @keyframes meridian{
  to{transform:rotateY(360deg)}
 }
+
 @keyframes ring{
  to{transform:rotateX(65deg) rotateZ(360deg)}
 }
+
 @keyframes globePulse{
  from{filter:brightness(.8)}
  to{filter:brightness(1.3)}
 }
+
 .clock-box{
  min-width:175px;
  text-align:center;
@@ -225,31 +256,37 @@ footer{
  padding:13px;
  border-radius:9px;
  background:#000;
- box-shadow:0 0 15px #00ff6622
+ box-shadow:0 0 15px #00ff6622;
 }
+
 .clock-label{
  font-size:11px;
- color:#00ff66
+ color:#00ff66;
 }
+
 #bdTime{
  font-size:23px;
  color:#00ff66;
  margin:9px 0;
- text-shadow:0 0 12px #00ff66
+ text-shadow:0 0 12px #00ff66;
 }
+
 #bdDate{
  font-size:12px;
  color:#00ff66;
- line-height:1.6
+ line-height:1.6;
 }
+
 .hack-text{
  font-size:10px;
  color:#00ff66;
- margin-top:10px
+ margin-top:10px;
 }
+
 @keyframes pulse{
  50%{box-shadow:0 0 40px #00ff66}
 }
+
 @media(max-width:380px){
  .core-layout{gap:12px}
  .globe-wrap{width:155px;height:155px}
@@ -259,7 +296,6 @@ footer{
 </head>
 
 <body>
-<canvas id="matrix"></canvas>
 
 <header>
  <div class="logo">🤖</div>
@@ -328,7 +364,9 @@ System waiting for command...</div>
  <div class="panel">
   <div class="title">[ SYSTEM INFORMATION ]</div>
   <p>ENGINE: RAHAT AI</p>
-  <p>INTERFACE: GREEN NEON HACKING</p>
+  <p>INTERFACE: GREEN NEON</p>
+  <p>BACKGROUND: PURE BLACK</p>
+  <p>BACKGROUND ANIMATION: OFF</p>
   <p>VOICE: BROWSER SPEECH</p>
   <p>LOGIN: FIREBASE GOOGLE AUTH</p>
   <p>AI CONNECTION: BACKEND NOT CONNECTED</p>
@@ -336,7 +374,7 @@ System waiting for command...</div>
 
 </main>
 
-<footer>RAHAT AI © 2026 | ALWAYS WITH YOU ❤️</footer>
+<footer>RAHAT AI © 2026 | ALLAH IS WITH ME ❤️</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
@@ -439,12 +477,14 @@ function send(){
 }
 
 sendBtn.addEventListener("click",send);
+
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter")send();
 });
 
 function showTime(){
- addAI("BANGLADESH TIME: "+new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"}));
+ addAI("BANGLADESH TIME: "+
+  new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"}));
 }
 document.getElementById("timeBtn").addEventListener("click",showTime);
 
@@ -454,17 +494,22 @@ function updateBDClock(){
  document.getElementById("bdTime").textContent=
   new Intl.DateTimeFormat("en-GB",{
    timeZone:"Asia/Dhaka",
-   hour:"2-digit",minute:"2-digit",second:"2-digit",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
    hour12:false
   }).format(now);
 
  document.getElementById("bdDate").textContent=
   new Intl.DateTimeFormat("en-GB",{
    timeZone:"Asia/Dhaka",
-   weekday:"long",day:"numeric",
-   month:"long",year:"numeric"
+   weekday:"long",
+   day:"numeric",
+   month:"long",
+   year:"numeric"
   }).format(now);
 }
+
 updateBDClock();
 setInterval(updateBDClock,1000);
 
@@ -485,49 +530,30 @@ document.getElementById("speakBtn").addEventListener("click",()=>{
 
 function listen(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
  if(!SR){
   addAI("Voice input এই ব্রাউজারে সমর্থিত নয়।");
   return;
  }
+
  const r=new SR();
  r.lang="bn-BD";
+
  r.onresult=e=>{
   input.value=e.results[0][0].transcript;
   send();
  };
+
  r.onerror=()=>addAI("Voice input পাওয়া যায়নি।");
  r.start();
 }
+
 document.getElementById("voiceBtn").addEventListener("click",listen);
 
 document.getElementById("coreBtn").addEventListener("click",()=>{
  addAI("RAHAT AI CORE ONLINE. AI Backend এখনো সংযুক্ত হয়নি।");
 });
 
-// GREEN MATRIX ANIMATION
-const canvas=document.getElementById("matrix");
-const ctx=canvas.getContext("2d");
-let drops=[];
-
-function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
- drops=Array(Math.floor(canvas.width/16)).fill(1);
-}
-resize();
-window.addEventListener("resize",resize);
-
-setInterval(()=>{
- ctx.fillStyle="rgba(0,0,0,.09)";
- ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#00ff66";
- ctx.font="15px monospace";
- drops.forEach((y,i)=>{
-  ctx.fillText("01アイ",i*16,y*16);
-  if(y*16>canvas.height&&Math.random()>.97)drops[i]=0;
-  drops[i]++;
- });
-},50);
 </script>
 </body>
 </html>
