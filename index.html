@@ -4,36 +4,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050a09">
+<meta name="theme-color" content="#050505">
 <title>RAHAT AI</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050a09;color:#00ff9c;font-family:monospace;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;opacity:.19;z-index:-1}
-header{text-align:center;padding:22px 10px;border-bottom:1px solid #00ff6655;background:#07110ddd}
-.logo{width:75px;height:75px;margin:auto;border:2px solid #00ff9c;border-radius:50%;display:grid;place-items:center;font-size:35px;box-shadow:0 0 25px #00ff9c;animation:pulse 2s infinite}
-h1{font-size:25px;text-shadow:0 0 12px #00ff9c}
-.sub{color:#9a9a9a;font-size:11px}
-.status{color:#00ff9c;font-size:12px}
+body{
+ margin:0;background:#050505;color:#ff3030;
+ font-family:monospace;overflow-x:hidden
+}
+canvas{
+ position:fixed;inset:0;width:100%;height:100%;
+ opacity:.19;z-index:-1
+}
+header{
+ text-align:center;padding:22px 10px;
+ border-bottom:1px solid #ff202055;background:#100606dd
+}
+.logo{
+ width:75px;height:75px;margin:auto;
+ border:2px solid #ff3030;border-radius:50%;
+ display:grid;place-items:center;font-size:35px;
+ box-shadow:0 0 25px #ff2020;animation:pulse 2s infinite
+}
+h1{font-size:25px;text-shadow:0 0 12px red}
+.sub{color:#aaa;font-size:11px}
+.status{color:#ff4040;font-size:12px}
 main{max-width:600px;margin:auto;padding:16px}
-.panel{border:1px solid #00ff6655;background:#07110de8;border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 0 12px #00ff6615}
-.title{color:#a855f7;font-size:13px}
-.core{width:145px;height:145px;margin:18px auto;border:2px solid #00ff9c;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #00ff9c,inset 0 0 25px #00ff9c;font-size:55px;animation:spin 12s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 40px #00ff9c}}
+.panel{
+ border:1px solid #ff303055;background:#100707e8;
+ border-radius:12px;padding:16px;margin-bottom:15px;
+ box-shadow:0 0 12px #ff202015
+}
+.title{color:#ff7070;font-size:13px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{background:#091c15;color:#00ff9c;border:1px solid #00ff9c;padding:13px;border-radius:8px;font-family:monospace;cursor:pointer}
-button:active{background:#00ff9c;color:black}
+button{
+ background:#190707;color:#ff4545;border:1px solid #ff3030;
+ padding:13px;border-radius:8px;font-family:monospace;cursor:pointer
+}
+button:active{background:#ff3030;color:black}
 button:disabled{opacity:.5}
-#chat{height:260px;overflow:auto;background:#020806;padding:12px;border:1px solid #176e49;border-radius:8px;font-size:13px}
+#chat{
+ height:260px;overflow:auto;background:#080202;
+ padding:12px;border:1px solid #792020;
+ border-radius:8px;font-size:13px
+}
 .msg{margin:10px 0;white-space:pre-wrap;line-height:1.5}
 .user{color:#c084fc}
-.ai{color:#00ff9c}
+.ai{color:#ff5555}
 .controls{display:flex;gap:7px;margin-top:10px}
-input{min-width:0;flex:1;padding:12px;background:#030a07;border:1px solid #00ff9c;color:white;border-radius:7px}
+input{
+ min-width:0;flex:1;padding:12px;background:#080202;
+ border:1px solid #ff3030;color:white;border-radius:7px
+}
 #account{overflow-wrap:anywhere;color:#ddd;font-size:12px}
 footer{text-align:center;padding:20px;color:#888;font-size:11px}
+
+/* NEON HACKING GLOBE */
+.core-layout{
+ display:flex;align-items:center;justify-content:center;
+ gap:25px;flex-wrap:wrap;padding:15px 0
+}
+.globe-wrap{
+ width:175px;height:175px;position:relative;
+ display:grid;place-items:center
+}
+.globe{
+ width:135px;height:135px;border-radius:50%;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 35% 30%,#ffb0b0 0%,#ff3030 12%,#6b0000 48%,#090000 85%);
+ box-shadow:0 0 15px #ff2020,0 0 35px #ff1010,
+ inset -18px -10px 28px #000,inset 8px 5px 20px #ff7777;
+ animation:globePulse 3s infinite alternate
+}
+.globe:before{
+ content:"";position:absolute;inset:-20%;
+ background:repeating-linear-gradient(
+  0deg,transparent 0px,transparent 12px,
+  #ff999955 13px,#ff999955 14px
+ );
+ animation:scan 4s linear infinite
+}
+.globe:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:repeating-linear-gradient(
+  90deg,transparent 0px,transparent 17px,
+  #ff999966 18px,#ff999966 19px
+ );
+ animation:meridian 5s linear infinite;
+}
+.globe-ring{
+ position:absolute;width:165px;height:165px;
+ border:1px solid #ff333399;border-radius:50%;
+ transform:rotateX(65deg);
+ box-shadow:0 0 12px #ff2020;
+ animation:ring 7s linear infinite
+}
+.globe-ring.two{
+ width:185px;height:185px;
+ transform:rotateY(65deg) rotateX(65deg);
+ animation-direction:reverse
+}
+.globe-dot{
+ position:absolute;width:7px;height:7px;
+ background:#fff;border-radius:50%;
+ box-shadow:0 0 12px red;top:15px;right:20px
+}
+@keyframes scan{to{transform:translateY(30px)}}
+@keyframes meridian{to{transform:rotateY(360deg)}}
+@keyframes ring{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes globePulse{
+ from{filter:brightness(.8)}
+ to{filter:brightness(1.3)}
+}
+.clock-box{
+ min-width:175px;text-align:center;
+ border:1px solid #ff303066;padding:13px;
+ border-radius:9px;background:#160505;
+ box-shadow:0 0 15px #ff202022
+}
+.clock-label{font-size:11px;color:#ff8888}
+#bdTime{font-size:23px;color:#ff4040;margin:9px 0;text-shadow:0 0 12px red}
+#bdDate{font-size:12px;color:#ddd;line-height:1.6}
+.hack-text{font-size:10px;color:#ff5555;margin-top:10px}
+@keyframes pulse{50%{box-shadow:0 0 40px red}}
+
+@media(max-width:380px){
+ .core-layout{gap:12px}
+ .globe-wrap{width:155px;height:155px}
+ .globe{width:120px;height:120px}
+}
 </style>
 </head>
 
@@ -59,7 +160,24 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
 
  <div class="panel" style="text-align:center">
   <div class="title">[ AI NEURAL CORE ]</div>
-  <div class="core">👁️</div>
+
+  <div class="core-layout">
+   <div class="globe-wrap">
+    <div class="globe-ring"></div>
+    <div class="globe-ring two"></div>
+    <div class="globe">
+     <div class="globe-dot"></div>
+    </div>
+   </div>
+
+   <div class="clock-box">
+    <div class="clock-label">[ BANGLADESH TIME ]</div>
+    <div id="bdTime">00:00:00</div>
+    <div id="bdDate">Loading date...</div>
+    <div class="hack-text">● LIVE SYSTEM CLOCK</div>
+   </div>
+  </div>
+
   <div>RAHAT AI CORE</div>
   <p class="status">● READY TO ASSIST</p>
  </div>
@@ -77,7 +195,9 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
  <div class="panel">
   <div class="title">[ SECURE TERMINAL ]</div>
   <div id="chat">
-   <div class="msg ai">RAHAT AI INITIALIZED...<br>Welcome! ❤️<br>System waiting for command...</div>
+   <div class="msg ai">RAHAT AI INITIALIZED...
+Welcome! ❤️
+System waiting for command...</div>
   </div>
   <div class="controls">
    <input id="message" placeholder="Enter command..." disabled>
@@ -88,7 +208,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
  <div class="panel">
   <div class="title">[ SYSTEM INFORMATION ]</div>
   <p>ENGINE: RAHAT AI</p>
-  <p>INTERFACE: CYBERPUNK</p>
+  <p>INTERFACE: NEON HACKING</p>
   <p>VOICE: BROWSER SPEECH</p>
   <p>LOGIN: FIREBASE GOOGLE AUTH</p>
   <p>AI CONNECTION: BACKEND NOT CONNECTED</p>
@@ -204,9 +324,28 @@ input.addEventListener("keydown",e=>{
 });
 
 function showTime(){
- addAI("LOCAL TIME: "+new Date().toLocaleString("bn-BD"));
+ addAI("BANGLADESH TIME: "+new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));
 }
 document.getElementById("timeBtn").addEventListener("click",showTime);
+
+function updateBDClock(){
+ const now=new Date();
+ document.getElementById("bdTime").textContent=
+  new Intl.DateTimeFormat("en-GB",{
+   timeZone:"Asia/Dhaka",
+   hour:"2-digit",minute:"2-digit",second:"2-digit",
+   hour12:false
+  }).format(now);
+
+ document.getElementById("bdDate").textContent=
+  new Intl.DateTimeFormat("bn-BD",{
+   timeZone:"Asia/Dhaka",
+   weekday:"long",day:"numeric",
+   month:"long",year:"numeric"
+  }).format(now);
+}
+updateBDClock();
+setInterval(updateBDClock,1000);
 
 function speak(t){
  if(!("speechSynthesis" in window)){
@@ -258,9 +397,9 @@ resize();
 window.addEventListener("resize",resize);
 
 setInterval(()=>{
- ctx.fillStyle="rgba(5,10,9,.09)";
+ ctx.fillStyle="rgba(5,0,0,.09)";
  ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#00ff66";
+ ctx.fillStyle="#ff2020";
  ctx.font="15px monospace";
  drops.forEach((y,i)=>{
   ctx.fillText("01アイ",i*16,y*16);
