@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#050505;color:#ff3030;
+ margin:0;background:#050505;color:#00ff66;
  font-family:monospace;overflow-x:hidden
 }
 canvas{
@@ -19,48 +18,48 @@ canvas{
 }
 header{
  text-align:center;padding:22px 10px;
- border-bottom:1px solid #ff202055;background:#100606dd
+ border-bottom:1px solid #00ff6655;background:#061008dd
 }
 .logo{
  width:75px;height:75px;margin:auto;
- border:2px solid #ff3030;border-radius:50%;
+ border:2px solid #00ff66;border-radius:50%;
  display:grid;place-items:center;font-size:35px;
- box-shadow:0 0 25px #ff2020;animation:pulse 2s infinite
+ box-shadow:0 0 25px #00ff66;animation:pulse 2s infinite
 }
-h1{font-size:25px;text-shadow:0 0 12px red}
+h1{font-size:25px;text-shadow:0 0 12px #00ff66}
 .sub{color:#aaa;font-size:11px}
-.status{color:#ff4040;font-size:12px}
+.status{color:#00ff66;font-size:12px}
 main{max-width:600px;margin:auto;padding:16px}
 .panel{
- border:1px solid #ff303055;background:#100707e8;
+ border:1px solid #00ff6655;background:#071008e8;
  border-radius:12px;padding:16px;margin-bottom:15px;
- box-shadow:0 0 12px #ff202015
+ box-shadow:0 0 12px #00ff6615
 }
-.title{color:#ff7070;font-size:13px}
+.title{color:#66ff99;font-size:13px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{
- background:#190707;color:#ff4545;border:1px solid #ff3030;
+ background:#071a0d;color:#00ff66;border:1px solid #00ff66;
  padding:13px;border-radius:8px;font-family:monospace;cursor:pointer
 }
-button:active{background:#ff3030;color:black}
+button:active{background:#00ff66;color:black}
 button:disabled{opacity:.5}
 #chat{
- height:260px;overflow:auto;background:#080202;
- padding:12px;border:1px solid #792020;
+ height:260px;overflow:auto;background:#020a04;
+ padding:12px;border:1px solid #087a36;
  border-radius:8px;font-size:13px
 }
 .msg{margin:10px 0;white-space:pre-wrap;line-height:1.5}
 .user{color:#c084fc}
-.ai{color:#ff5555}
+.ai{color:#00ff66}
 .controls{display:flex;gap:7px;margin-top:10px}
 input{
- min-width:0;flex:1;padding:12px;background:#080202;
- border:1px solid #ff3030;color:white;border-radius:7px
+ min-width:0;flex:1;padding:12px;background:#020a04;
+ border:1px solid #00ff66;color:white;border-radius:7px
 }
 #account{overflow-wrap:anywhere;color:#ddd;font-size:12px}
 footer{text-align:center;padding:20px;color:#888;font-size:11px}
 
-/* NEON HACKING GLOBE */
+/* GREEN NEON HACKING GLOBE */
 .core-layout{
  display:flex;align-items:center;justify-content:center;
  gap:25px;flex-wrap:wrap;padding:15px 0
@@ -73,16 +72,16 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
  width:135px;height:135px;border-radius:50%;
  position:relative;overflow:hidden;
  background:
- radial-gradient(circle at 35% 30%,#ffb0b0 0%,#ff3030 12%,#6b0000 48%,#090000 85%);
- box-shadow:0 0 15px #ff2020,0 0 35px #ff1010,
- inset -18px -10px 28px #000,inset 8px 5px 20px #ff7777;
+ radial-gradient(circle at 35% 30%,#caffd9 0%,#00ff66 12%,#006b2b 48%,#000900 85%);
+ box-shadow:0 0 15px #00ff66,0 0 35px #00ff66,
+ inset -18px -10px 28px #000,inset 8px 5px 20px #77ff99;
  animation:globePulse 3s infinite alternate
 }
 .globe:before{
  content:"";position:absolute;inset:-20%;
  background:repeating-linear-gradient(
   0deg,transparent 0px,transparent 12px,
-  #ff999955 13px,#ff999955 14px
+  #99ff9955 13px,#99ff9955 14px
  );
  animation:scan 4s linear infinite
 }
@@ -90,15 +89,15 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
  content:"";position:absolute;inset:0;border-radius:50%;
  background:repeating-linear-gradient(
   90deg,transparent 0px,transparent 17px,
-  #ff999966 18px,#ff999966 19px
+  #99ff9966 18px,#99ff9966 19px
  );
  animation:meridian 5s linear infinite;
 }
 .globe-ring{
  position:absolute;width:165px;height:165px;
- border:1px solid #ff333399;border-radius:50%;
+ border:1px solid #00ff6699;border-radius:50%;
  transform:rotateX(65deg);
- box-shadow:0 0 12px #ff2020;
+ box-shadow:0 0 12px #00ff66;
  animation:ring 7s linear infinite
 }
 .globe-ring.two{
@@ -109,7 +108,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
 .globe-dot{
  position:absolute;width:7px;height:7px;
  background:#fff;border-radius:50%;
- box-shadow:0 0 12px red;top:15px;right:20px
+ box-shadow:0 0 12px #00ff66;top:15px;right:20px
 }
 @keyframes scan{to{transform:translateY(30px)}}
 @keyframes meridian{to{transform:rotateY(360deg)}}
@@ -120,15 +119,15 @@ footer{text-align:center;padding:20px;color:#888;font-size:11px}
 }
 .clock-box{
  min-width:175px;text-align:center;
- border:1px solid #ff303066;padding:13px;
- border-radius:9px;background:#160505;
- box-shadow:0 0 15px #ff202022
+ border:1px solid #00ff6666;padding:13px;
+ border-radius:9px;background:#061008;
+ box-shadow:0 0 15px #00ff6622
 }
-.clock-label{font-size:11px;color:#ff8888}
-#bdTime{font-size:23px;color:#ff4040;margin:9px 0;text-shadow:0 0 12px red}
+.clock-label{font-size:11px;color:#88ffaa}
+#bdTime{font-size:23px;color:#00ff66;margin:9px 0;text-shadow:0 0 12px #00ff66}
 #bdDate{font-size:12px;color:#ddd;line-height:1.6}
-.hack-text{font-size:10px;color:#ff5555;margin-top:10px}
-@keyframes pulse{50%{box-shadow:0 0 40px red}}
+.hack-text{font-size:10px;color:#00ff66;margin-top:10px}
+@keyframes pulse{50%{box-shadow:0 0 40px #00ff66}}
 
 @media(max-width:380px){
  .core-layout{gap:12px}
@@ -208,7 +207,7 @@ System waiting for command...</div>
  <div class="panel">
   <div class="title">[ SYSTEM INFORMATION ]</div>
   <p>ENGINE: RAHAT AI</p>
-  <p>INTERFACE: NEON HACKING</p>
+  <p>INTERFACE: GREEN NEON HACKING</p>
   <p>VOICE: BROWSER SPEECH</p>
   <p>LOGIN: FIREBASE GOOGLE AUTH</p>
   <p>AI CONNECTION: BACKEND NOT CONNECTED</p>
@@ -324,12 +323,13 @@ input.addEventListener("keydown",e=>{
 });
 
 function showTime(){
- addAI("BANGLADESH TIME: "+new Date().toLocaleString("bn-BD",{timeZone:"Asia/Dhaka"}));
+ addAI("BANGLADESH TIME: "+new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"}));
 }
 document.getElementById("timeBtn").addEventListener("click",showTime);
 
 function updateBDClock(){
  const now=new Date();
+
  document.getElementById("bdTime").textContent=
   new Intl.DateTimeFormat("en-GB",{
    timeZone:"Asia/Dhaka",
@@ -338,7 +338,7 @@ function updateBDClock(){
   }).format(now);
 
  document.getElementById("bdDate").textContent=
-  new Intl.DateTimeFormat("bn-BD",{
+  new Intl.DateTimeFormat("en-GB",{
    timeZone:"Asia/Dhaka",
    weekday:"long",day:"numeric",
    month:"long",year:"numeric"
@@ -383,7 +383,7 @@ document.getElementById("coreBtn").addEventListener("click",()=>{
  addAI("RAHAT AI CORE ONLINE. AI Backend এখনো সংযুক্ত হয়নি।");
 });
 
-// MATRIX ANIMATION
+// GREEN MATRIX ANIMATION
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
 let drops=[];
@@ -397,9 +397,9 @@ resize();
 window.addEventListener("resize",resize);
 
 setInterval(()=>{
- ctx.fillStyle="rgba(5,0,0,.09)";
+ ctx.fillStyle="rgba(0,0,0,.09)";
  ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#ff2020";
+ ctx.fillStyle="#00ff66";
  ctx.font="15px monospace";
  drops.forEach((y,i)=>{
   ctx.fillText("01アイ",i*16,y*16);
