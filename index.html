@@ -1,381 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>RAHAT AI</title>
-
-<style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#000;
- color:#00ff66;
- font-family:monospace;
- overflow-x:hidden;
-}
-
-header{
- text-align:center;
- padding:22px 10px;
- border-bottom:1px solid #00ff6655;
- background:#000;
-}
-
-.logo{
- width:75px;height:75px;margin:auto;
- border:2px solid #00ff66;
- border-radius:50%;
- display:grid;place-items:center;
- font-size:35px;
- box-shadow:0 0 25px #00ff66;
- animation:pulse 2s infinite;
-}
-
-h1{
- font-size:25px;
- color:#00ff66;
- text-shadow:0 0 12px #00ff66;
-}
-
-.sub{color:#00ff66;font-size:11px}
-.status{color:#00ff66;font-size:12px}
-
-main{
- max-width:600px;
- margin:auto;
- padding:16px;
-}
-
-.panel{
- border:1px solid #00ff6655;
- background:#000;
- border-radius:12px;
- padding:16px;
- margin-bottom:15px;
- box-shadow:0 0 12px #00ff6615;
-}
-
-.title{
- color:#00ff66;
- font-size:13px;
-}
-
-.actions{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-button{
- background:#000;
- color:#00ff66;
- border:1px solid #00ff66;
- padding:13px;
- border-radius:8px;
- font-family:monospace;
- cursor:pointer;
-}
-
-button:active{
- background:#00ff66;
- color:#000;
-}
-
-button:disabled{opacity:.5}
-
-#chat{
- height:260px;
- overflow:auto;
- background:#000;
- padding:12px;
- border:1px solid #00ff66;
- border-radius:8px;
- font-size:13px;
-}
-
-.msg{
- margin:10px 0;
- white-space:pre-wrap;
- line-height:1.5;
-}
-
-.user,.ai{color:#00ff66}
-
-.controls{
- display:flex;
- gap:7px;
- margin-top:10px;
-}
-
-input{
- min-width:0;
- flex:1;
- padding:12px;
- background:#000;
- border:1px solid #00ff66;
- color:#00ff66;
- border-radius:7px;
-}
-
-input::placeholder{color:#00aa44}
-
-#account{
- overflow-wrap:anywhere;
- color:#00ff66;
- font-size:12px;
-}
-
-footer{
- text-align:center;
- padding:20px;
- color:#00ff66;
- font-size:11px;
-}
-
-/* GREEN NEON GLOBE */
-
-.core-layout{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:25px;
- flex-wrap:wrap;
- padding:15px 0;
-}
-
-.globe-wrap{
- width:175px;
- height:175px;
- position:relative;
- display:grid;
- place-items:center;
-}
-
-.globe{
- width:135px;
- height:135px;
- border-radius:50%;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(circle at 35% 30%,
- #caffd9 0%,
- #00ff66 12%,
- #006b2b 48%,
- #000 85%);
- box-shadow:
- 0 0 15px #00ff66,
- 0 0 35px #00ff66,
- inset -18px -10px 28px #000,
- inset 8px 5px 20px #77ff99;
- animation:globePulse 3s infinite alternate;
-}
-
-.globe:before{
- content:"";
- position:absolute;
- inset:-20%;
- background:repeating-linear-gradient(
-  0deg,
-  transparent 0px,
-  transparent 12px,
-  #99ff9955 13px,
-  #99ff9955 14px
- );
- animation:scan 4s linear infinite;
-}
-
-.globe:after{
- content:"";
- position:absolute;
- inset:0;
- border-radius:50%;
- background:repeating-linear-gradient(
-  90deg,
-  transparent 0px,
-  transparent 17px,
-  #99ff9966 18px,
-  #99ff9966 19px
- );
- animation:meridian 5s linear infinite;
-}
-
-.globe-ring{
- position:absolute;
- width:165px;
- height:165px;
- border:1px solid #00ff6699;
- border-radius:50%;
- transform:rotateX(65deg);
- box-shadow:0 0 12px #00ff66;
- animation:ring 7s linear infinite;
-}
-
-.globe-ring.two{
- width:185px;
- height:185px;
- transform:rotateY(65deg) rotateX(65deg);
- animation-direction:reverse;
-}
-
-.globe-dot{
- position:absolute;
- width:7px;
- height:7px;
- background:#fff;
- border-radius:50%;
- box-shadow:0 0 12px #00ff66;
- top:15px;
- right:20px;
-}
-
-@keyframes scan{
- to{transform:translateY(30px)}
-}
-
-@keyframes meridian{
- to{transform:rotateY(360deg)}
-}
-
-@keyframes ring{
- to{transform:rotateX(65deg) rotateZ(360deg)}
-}
-
-@keyframes globePulse{
- from{filter:brightness(.8)}
- to{filter:brightness(1.3)}
-}
-
-.clock-box{
- min-width:175px;
- text-align:center;
- border:1px solid #00ff6666;
- padding:13px;
- border-radius:9px;
- background:#000;
- box-shadow:0 0 15px #00ff6622;
-}
-
-.clock-label{
- font-size:11px;
- color:#00ff66;
-}
-
-#bdTime{
- font-size:23px;
- color:#00ff66;
- margin:9px 0;
- text-shadow:0 0 12px #00ff66;
-}
-
-#bdDate{
- font-size:12px;
- color:#00ff66;
- line-height:1.6;
-}
-
-.hack-text{
- font-size:10px;
- color:#00ff66;
- margin-top:10px;
-}
-
-@keyframes pulse{
- 50%{box-shadow:0 0 40px #00ff66}
-}
-
-@media(max-width:380px){
- .core-layout{gap:12px}
- .globe-wrap{width:155px;height:155px}
- .globe{width:120px;height:120px}
-}
-</style>
-</head>
-
-<body>
-
-<header>
- <div class="logo">🤖</div>
- <h1>RAHAT AI</h1>
- <div class="sub">NEXT GENERATION PERSONAL ASSISTANT</div>
- <p class="status">● SYSTEM ONLINE</p>
-</header>
-
-<main>
-
- <div class="panel" style="text-align:center">
-  <div class="title">[ GOOGLE ACCOUNT ]</div>
-  <p id="authStatus">Checking account...</p>
-  <p id="account"></p>
-  <button id="loginBtn">🔐 SIGN IN WITH GOOGLE</button>
-  <button id="logoutBtn" hidden>LOG OUT</button>
- </div>
-
- <div class="panel" style="text-align:center">
-  <div class="title">[ AI NEURAL CORE ]</div>
-
-  <div class="core-layout">
-   <div class="globe-wrap">
-    <div class="globe-ring"></div>
-    <div class="globe-ring two"></div>
-    <div class="globe">
-     <div class="globe-dot"></div>
-    </div>
-   </div>
-
-   <div class="clock-box">
-    <div class="clock-label">[ BANGLADESH TIME ]</div>
-    <div id="bdTime">00:00:00</div>
-    <div id="bdDate">Loading date...</div>
-    <div class="hack-text">● LIVE SYSTEM CLOCK</div>
-   </div>
-  </div>
-
-  <div>RAHAT AI CORE</div>
-  <p class="status">● READY TO ASSIST</p>
- </div>
-
- <div class="panel">
-  <div class="title">[ CONTROL CENTER ]</div>
-  <div class="actions">
-   <button id="voiceBtn">🎤 VOICE</button>
-   <button id="speakBtn">🔊 SPEAK</button>
-   <button id="coreBtn">🧠 AI CORE</button>
-   <button id="timeBtn">⌚ SYSTEM TIME</button>
-  </div>
- </div>
-
- <div class="panel">
-  <div class="title">[ SECURE TERMINAL ]</div>
-  <div id="chat">
-   <div class="msg ai">RAHAT AI INITIALIZED...
-Welcome! ❤️
-System waiting for command...</div>
-  </div>
-  <div class="controls">
-   <input id="message" placeholder="Enter command..." disabled>
-   <button id="sendBtn" disabled>SEND</button>
-  </div>
- </div>
-
- <div class="panel">
-  <div class="title">[ SYSTEM INFORMATION ]</div>
-  <p>ENGINE: RAHAT AI</p>
-  <p>INTERFACE: GREEN NEON</p>
-  <p>BACKGROUND: PURE BLACK</p>
-  <p>BACKGROUND ANIMATION: OFF</p>
-  <p>VOICE: BROWSER SPEECH</p>
-  <p>LOGIN: FIREBASE GOOGLE AUTH</p>
-  <p>AI CONNECTION: BACKEND NOT CONNECTED</p>
- </div>
-
-</main>
-
-<footer>RAHAT AI © 2026 | ALLAH IS WITH ME ❤️</footer>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
@@ -386,6 +8,18 @@ import {
  signOut,
  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+ initializeAppCheck,
+ ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app-check.js";
+
+import {
+ getAI,
+ getGenerativeModel,
+ GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js";
+
 
 const firebaseConfig = {
  apiKey: "AIzaSyDgXcSvjiYCDBZxs074X4f_qI5lVBfapFU",
@@ -408,152 +42,270 @@ const authStatus = document.getElementById("authStatus");
 const account = document.getElementById("account");
 const sendBtn = document.getElementById("sendBtn");
 
-function addAI(t){
- const d=document.createElement("div");
- d.className="msg ai";
- d.textContent="[ RAHAT AI ] "+t;
- chat.appendChild(d);
- chat.scrollTop=chat.scrollHeight;
+let model;
+let chatSession;
+let lastAIReply = "";
+let appCheckReady = false;
+
+
+// APP CHECK
+try {
+ initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider(
+   "6LeEK1AuAAAAAEW_qCSZ95m-etMHmu2PU8SbDh9Z"
+  ),
+  isTokenAutoRefreshEnabled: true
+ });
+
+ appCheckReady = true;
+ console.log("Firebase App Check initialized.");
+} catch(error) {
+ console.error("App Check error:", error);
 }
 
-function addUser(t){
- const d=document.createElement("div");
- d.className="msg user";
- d.textContent="[ YOU ] "+t;
- chat.appendChild(d);
- chat.scrollTop=chat.scrollHeight;
+
+// GEMINI AI
+try {
+ const ai = getAI(app, {
+  backend: new GoogleAIBackend()
+ });
+
+ model = getGenerativeModel(ai, {
+  model: "gemini-4-hydrogen",
+  systemInstruction:
+   "You are RAHAT AI, a helpful personal AI assistant. " +
+   "Reply in the language used by the user. " +
+   "Be friendly, clear and accurate."
+ });
+
+ chatSession = model.startChat();
+
+ console.log("Gemini AI initialized.");
+} catch(error) {
+ console.error("Gemini initialization error:", error);
 }
 
-loginBtn.addEventListener("click",async()=>{
- loginBtn.disabled=true;
- try{
-  await signInWithPopup(auth,provider);
+
+function addAI(t) {
+ const d = document.createElement("div");
+ d.className = "msg ai";
+ d.textContent = "[ RAHAT AI ] " + t;
+ chat.appendChild(d);
+ chat.scrollTop = chat.scrollHeight;
+}
+
+function addUser(t) {
+ const d = document.createElement("div");
+ d.className = "msg user";
+ d.textContent = "[ YOU ] " + t;
+ chat.appendChild(d);
+ chat.scrollTop = chat.scrollHeight;
+}
+
+
+// GOOGLE LOGIN
+loginBtn.addEventListener("click", async () => {
+ loginBtn.disabled = true;
+
+ try {
+  await signInWithPopup(auth, provider);
   addAI("Google Login successful! Welcome to RAHAT AI.");
- }catch(error){
+ } catch(error) {
   console.error(error);
-  addAI("Login failed: "+error.message);
- }finally{
-  loginBtn.disabled=false;
+  addAI("Login failed: " + error.message);
+ } finally {
+  loginBtn.disabled = false;
  }
 });
 
-logoutBtn.addEventListener("click",async()=>{
- try{
+logoutBtn.addEventListener("click", async () => {
+ try {
   await signOut(auth);
+  chatSession = model ? model.startChat() : null;
   addAI("You have logged out.");
- }catch(error){
-  addAI("Logout error: "+error.message);
+ } catch(error) {
+  addAI("Logout error: " + error.message);
  }
 });
 
-onAuthStateChanged(auth,user=>{
- if(user){
-  authStatus.textContent="● GOOGLE ACCOUNT CONNECTED";
-  account.textContent="USER: "+(user.displayName||"User")+"\nEMAIL: "+user.email;
-  loginBtn.hidden=true;
-  logoutBtn.hidden=false;
-  input.disabled=false;
-  sendBtn.disabled=false;
- }else{
-  authStatus.textContent="● NOT SIGNED IN";
-  account.textContent="";
-  loginBtn.hidden=false;
-  logoutBtn.hidden=true;
-  input.disabled=true;
-  sendBtn.disabled=true;
+onAuthStateChanged(auth, user => {
+ if(user) {
+  authStatus.textContent = "● GOOGLE ACCOUNT CONNECTED";
+  account.textContent =
+   "USER: " + (user.displayName || "User") +
+   "\nEMAIL: " + user.email;
+
+  loginBtn.hidden = true;
+  logoutBtn.hidden = false;
+  input.disabled = false;
+  sendBtn.disabled = false;
+
+  if(!chatSession && model) {
+   chatSession = model.startChat();
+  }
+
+ } else {
+  authStatus.textContent = "● NOT SIGNED IN";
+  account.textContent = "";
+
+  loginBtn.hidden = false;
+  logoutBtn.hidden = true;
+  input.disabled = true;
+  sendBtn.disabled = true;
  }
 });
 
-function send(){
- if(!auth.currentUser){
+
+// SEND MESSAGE TO GEMINI
+async function send() {
+ if(!auth.currentUser) {
   addAI("প্রথমে Google Login করো।");
   return;
  }
- const t=input.value.trim();
- if(!t)return;
+
+ const t = input.value.trim();
+ if(!t) return;
+
+ if(!model || !chatSession) {
+  addAI("AI এখন প্রস্তুত নয়। পেজ Reload করে আবার চেষ্টা করো।");
+  return;
+ }
+
  addUser(t);
- input.value="";
- addAI("তোমার মেসেজ পেয়েছি। আসল AI Brain যুক্ত করতে Backend প্রয়োজন।");
+ input.value = "";
+
+ sendBtn.disabled = true;
+ input.disabled = true;
+
+ const loading = document.createElement("div");
+ loading.className = "msg ai";
+ loading.textContent = "[ RAHAT AI ] Thinking...";
+ chat.appendChild(loading);
+ chat.scrollTop = chat.scrollHeight;
+
+ try {
+  const result = await chatSession.sendMessage(t);
+  const reply = result.response.text();
+
+  loading.textContent = "[ RAHAT AI ] " + reply;
+  lastAIReply = reply;
+  chat.scrollTop = chat.scrollHeight;
+
+ } catch(error) {
+  console.error("Gemini error:", error);
+
+  loading.textContent =
+   "[ RAHAT AI ] AI Error: " + error.message;
+
+ } finally {
+  sendBtn.disabled = false;
+  input.disabled = false;
+  input.focus();
+ }
 }
 
-sendBtn.addEventListener("click",send);
+sendBtn.addEventListener("click", send);
 
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter")send();
+input.addEventListener("keydown", e => {
+ if(e.key === "Enter") send();
 });
 
-function showTime(){
- addAI("BANGLADESH TIME: "+
-  new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"}));
+
+// BANGLADESH TIME
+function showTime() {
+ addAI("BANGLADESH TIME: " +
+  new Date().toLocaleString("en-GB", {
+   timeZone: "Asia/Dhaka"
+  }));
 }
-document.getElementById("timeBtn").addEventListener("click",showTime);
 
-function updateBDClock(){
- const now=new Date();
+document.getElementById("timeBtn")
+ .addEventListener("click", showTime);
 
- document.getElementById("bdTime").textContent=
-  new Intl.DateTimeFormat("en-GB",{
-   timeZone:"Asia/Dhaka",
-   hour:"2-digit",
-   minute:"2-digit",
-   second:"2-digit",
-   hour12:false
+function updateBDClock() {
+ const now = new Date();
+
+ document.getElementById("bdTime").textContent =
+  new Intl.DateTimeFormat("en-GB", {
+   timeZone: "Asia/Dhaka",
+   hour: "2-digit",
+   minute: "2-digit",
+   second: "2-digit",
+   hour12: false
   }).format(now);
 
- document.getElementById("bdDate").textContent=
-  new Intl.DateTimeFormat("en-GB",{
-   timeZone:"Asia/Dhaka",
-   weekday:"long",
-   day:"numeric",
-   month:"long",
-   year:"numeric"
+ document.getElementById("bdDate").textContent =
+  new Intl.DateTimeFormat("en-GB", {
+   timeZone: "Asia/Dhaka",
+   weekday: "long",
+   day: "numeric",
+   month: "long",
+   year: "numeric"
   }).format(now);
 }
 
 updateBDClock();
-setInterval(updateBDClock,1000);
+setInterval(updateBDClock, 1000);
 
-function speak(t){
- if(!("speechSynthesis" in window)){
+
+// SPEECH
+function speak(t) {
+ if(!("speechSynthesis" in window)) {
   addAI("Speech support নেই।");
   return;
  }
+
  speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);
- u.lang="bn-BD";
+
+ const u = new SpeechSynthesisUtterance(t);
+ u.lang = "bn-BD";
  speechSynthesis.speak(u);
 }
 
-document.getElementById("speakBtn").addEventListener("click",()=>{
- speak("আমি তোমার Rahat AI।");
-});
+document.getElementById("speakBtn")
+ .addEventListener("click", () => {
+  speak(lastAIReply || "আমি তোমার RAHAT AI।");
+ });
 
-function listen(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
- if(!SR){
+// VOICE INPUT
+function listen() {
+ const SR = window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+ if(!SR) {
   addAI("Voice input এই ব্রাউজারে সমর্থিত নয়।");
   return;
  }
 
- const r=new SR();
- r.lang="bn-BD";
+ const r = new SR();
+ r.lang = "bn-BD";
+ r.interimResults = false;
 
- r.onresult=e=>{
-  input.value=e.results[0][0].transcript;
+ r.onresult = e => {
+  input.value = e.results[0][0].transcript;
   send();
  };
 
- r.onerror=()=>addAI("Voice input পাওয়া যায়নি।");
+ r.onerror = () => {
+  addAI("Voice input পাওয়া যায়নি।");
+ };
+
  r.start();
 }
 
-document.getElementById("voiceBtn").addEventListener("click",listen);
+document.getElementById("voiceBtn")
+ .addEventListener("click", listen);
 
-document.getElementById("coreBtn").addEventListener("click",()=>{
- addAI("RAHAT AI CORE ONLINE. AI Backend এখনো সংযুক্ত হয়নি।");
-});
+
+// AI CORE
+document.getElementById("coreBtn")
+ .addEventListener("click", () => {
+  addAI(
+   "RAHAT AI CORE ONLINE.\n" +
+   "GEMINI: " + (model ? "INITIALIZED" : "NOT READY") +
+   "\nAPP CHECK: " + (appCheckReady ? "INITIALIZED" : "CHECK FAILED")
+  );
+ });
 
 </script>
-</body>
-</html>
